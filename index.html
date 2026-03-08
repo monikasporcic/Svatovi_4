@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svatovi Planer PRO v3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar print-hide">
+      <div>
+        <h1>Svatovi Planer PRO v3</h1>
+        <p>Plan sjedenja za svatove • tlocrt sale • 250 gostiju • zoom • print • import/export</p>
+      </div>
+      <div class="top-actions">
+        <button id="autoArrangeBtn" class="primary">✨ Auto raspored</button>
+        <button id="saveBtn">💾 Spremi</button>
+        <button id="exportBtn">⬇️ Export JSON</button>
+        <button id="printBtn">🖨️ Print</button>
+      </div>
+    </header>
+
+    <div class="stats print-hide">
+      <div class="stat"><span>Gostiju</span><strong id="statGuests">0</strong></div>
+      <div class="stat"><span>Kapacitet</span><strong id="statCapacity">0</strong></div>
+      <div class="stat"><span>Raspoređeno</span><strong id="statSeated">0</strong></div>
+      <div class="stat"><span>Neraspoređeno</span><strong id="statUnseated">0</strong></div>
+    </div>
+
+    <main class="layout">
+      <aside class="sidebar print-hide">
+        <section class="panel">
+          <h2>Gosti</h2>
+          <p class="hint">Format: <code>Ime Prezime,strana,napomena</code></p>
+          <textarea id="guestInput"></textarea>
+          <div class="small-actions">
+            <label class="filelike">📄 Import CSV/TXT<input type="file" id="importGuestsFile" accept=".csv,.txt" hidden></label>
+            <button id="resetGuestsBtn">Vrati demo 250</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Pretraga i filter</h2>
+          <input id="searchInput" type="text" placeholder="Pretraži gosta..." />
+          <select id="sideFilter">
+            <option value="all">Sve strane</option>
+            <option value="mladenka">Mladenka</option>
+            <option value="mladoženja">Mladoženja</option>
+            <option value="ostalo">Ostalo</option>
+          </select>
+          <div id="selectedInfo" class="selected-info">Odaberi gosta ili povuci karticu na stol.</div>
+        </section>
+
+        <section class="panel">
+          <h2>Neraspoređeni gosti</h2>
+          <div id="guestList" class="guest-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Kontrole stolova</h2>
+          <div class="small-actions">
+            <button id="add8Btn">+ Stol 8</button>
+            <button id="add10Btn">+ Stol 10</button>
+          </div>
+          <div class="small-actions">
+            <button id="removeTableBtn">Makni zadnji stol</button>
+            <button id="clearAllBtn">Reset sjedenja</button>
+          </div>
+          <p class="hint">Klikni i povuci ↕️ za pomicanje. Klikni ✕ za brisanje stola. Klik na sredinu stola mijenja tip stola.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Projekt</h2>
+          <div class="small-actions">
+            <label class="filelike">📂 Učitaj JSON<input type="file" id="importProjectFile" accept=".json" hidden></label>
+            <button id="downloadCsvBtn">⬇️ Export CSV</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="panel hall-panel">
+          <div class="hall-title">
+            <h2>Vizualni prikaz sale</h2>
+            <div class="hall-tools print-hide">
+              <div class="zoom-tools">
+                <button id="zoomOutBtn" type="button">−</button>
+                <span id="zoomLabel">100%</span>
+                <button id="zoomInBtn" type="button">+</button>
+                <button id="zoomResetBtn" type="button">Reset zoom</button>
+              </div>
+              <div class="legend">
+                <span class="tag bride">Mladenka</span>
+                <span class="tag groom">Mladoženja</span>
+                <span class="tag other">Ostalo</span>
+              </div>
+            </div>
+          </div>
+          <div class="hall-viewport"><div id="hall" class="hall"></div></div>
+        </div>
+
+        <div class="panel print-section">
+          <h2>Popis po stolovima</h2>
+          <div id="tableSummary" class="summary-grid"></div>
+        </div>
+
+        <div class="panel print-section">
+          <h2>Kartice za goste</h2>
+          <div id="guestCards" class="guest-cards"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
